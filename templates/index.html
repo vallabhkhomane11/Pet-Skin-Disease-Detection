@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Skin Disease Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <h1>🐶 Pet Skin Disease Detector</h1>
+    </nav>
+
+    <main class="container">
+        <section class="intro">
+            <h2>Welcome</h2>
+            <p>
+                Upload an image of a pet’s skin, and our AI system will analyze it to detect possible skin diseases.
+                This tool is designed to support early detection for better health outcomes.
+            </p>
+        </section>
+
+        <section class="upload-card">
+            <h2>Upload & Analyze</h2>
+            <div class="file-box">
+                <input type="file" id="fileInput" accept="image/*">
+                <button onclick="uploadImage()">Run Detection</button>
+            </div>
+            <div id="predictionResult" class="result-box"></div>
+        </section>
+    </main>
+
+</body>
+</html>
