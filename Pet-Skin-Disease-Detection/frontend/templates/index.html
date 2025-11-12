@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Skin Disease Detection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+
+    <header class="hero">
+        <nav class="navbar container">
+            <div class="brand">
+                <div class="brand-icon">🐾</div>
+                <div>
+                    <p class="brand-eyebrow">AI-Driven Care</p>
+                    <h1>Pet Skin Disease Detector</h1>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="#features">Why it works</a>
+                <a href="#process">How it helps</a>
+                <a href="#analysis">Analyze now</a>
+                <a href="#faq">FAQ</a>
+            </div>
+            <a class="nav-cta" href="#analysis">Start Detection</a>
+        </nav>
+
+        <div class="hero-content container">
+            <div class="hero-text">
+                <p class="hero-eyebrow">Early diagnosis, happier pets</p>
+                <h2>Spot skin conditions in minutes with clinical-grade intelligence.</h2>
+                <p class="hero-description">
+                    Upload a clear image of your pet’s skin. Our deep-learning models compare it with thousands of
+                    samples to highlight potential conditions before they advance.
+                </p>
+                <div class="hero-quick-stats">
+                    <div class="stat-card">
+                        <span class="stat-value">84%</span>
+                        <span class="stat-label">Model accuracy</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">&lt; 5s</span>
+                        <span class="stat-label">Average analysis time</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">2</span>
+                        <span class="stat-label">Species supported</span>
+                    </div>
+                </div>
+                <div class="hero-actions">
+                    <a class="primary-cta" href="#analysis">Upload an image</a>
+                    <a class="secondary-cta" href="#process">See how it works</a>
+                </div>
+            </div>
+
+            <div class="hero-insight-stack">
+                <div class="hero-insight-card">
+                    <div class="card-tag">What’s new</div>
+                    <h3>Added Detection for Cats</h3>
+                    <p class="hero-card-copy">Our latest release benchmarks every detection against a curated reference set so you receive actionable guidance, not guesswork.</p>
+                    <ul class="hero-list">
+                        <li><strong>Photo tips:</strong> step-by-step tips to get photos suitable for analysis.</li>
+                        <li><strong>Disease analysis:</strong> detects potential conditions based on your pet's symptoms.</li>
+                        <li><strong>Future addition:</strong> Multi-species support for more accurate results.</li>
+                    </ul>
+                </div>
+
+                <div class="hero-insight-card hero-insight-card--split">
+                    <div class="mini-metric">
+                        <span class="metric-heading">Release cadence</span>
+                        <p>Monthly dataset refreshes keep predictions sharp across breeds and climates.</p>
+                    </div>
+                    <div class="mini-metric">
+                        <span class="metric-heading">Privacy promise</span>
+                        <p>Images are auto-deleted after analysis and never used without your permission.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="features" class="feature-grid container">
+            <article class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Precision AI engine</h3>
+                <p>Powered by convolutional neural networks tuned by veterinary dermatologists for reliable pattern recognition.</p>
+            </article>
+            <article class="feature-card">
+                <div class="feature-icon">🩺</div>
+                <h3>Care insights</h3>
+                <p>Receive clear guidance on likely skin conditions so you can consult your vet with confidence.</p>
+            </article>
+            <article class="feature-card">
+                <div class="feature-icon">🌐</div>
+                <h3>Anywhere, anytime</h3>
+                <p>Upload from any device, review instantly, and keep a history of past scans for ongoing monitoring.</p>
+            </article>
+        </section>
+
+        <section id="process" class="process container">
+            <h2>Your pet’s wellness journey in three steps</h2>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Capture & upload</h3>
+                    <p>Take a well-lit photo of the affected area. Avoid motion blur for best accuracy.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>We analyze</h3>
+                    <p>Our model evaluates texture, color, and lesion patterns using thousands of annotated images.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Review next steps</h3>
+                    <p>Use the suggested condition insights to discuss treatment with a licensed professional.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="analysis" class="analysis container">
+            <div class="analysis-header">
+                <h2>Ready to analyze your pet’s skin?</h2>
+                <p>Supported image formats: JPG, PNG, and JPEG up to 10MB. Your uploads remain private and are automatically deleted after the session.</p>
+            </div>
+            <div class="analysis-grid">
+                <div class="analysis-card upload-card">
+                    <h3>Upload & Analyze</h3>
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-content">
+                            <div class="upload-icon">📁</div>
+                            <p>Drag & drop your image here or click to browse</p>
+                            <input type="file" id="fileInput" accept="image/*" hidden>
+                            <button id="browseButton" class="browse-btn">Choose File</button>
+                        </div>
+                    </div>
+
+                    <div id="previewContainer" class="image-preview-container" style="display: none;">
+                        <img id="imagePreview" src="" alt="Preview" class="image-preview">
+                        <button type="button" id="removeImageButton" class="remove-btn">Remove image</button>
+                    </div>
+
+                    <!-- Add pet type selection -->
+                    <div class="pet-type-selection">
+                        <label for="petType">Select Pet Type:</label>
+                        <select id="petType" name="petType">
+                            <option value="dog">Dog</option>
+                            <option value="cat">Cat</option>
+                        </select>
+                    </div>
+
+                    <button id="detectButton" class="detect-btn">Run Detection</button>
+                </div>
+
+                <aside class="analysis-card result-card">
+                    <div class="result-header">
+                        <h3>Detection results</h3>
+                        <div class="status-chip" id="resultStatus">Awaiting image</div>
+                    </div>
+                    <div id="predictionResult" class="result-box">
+                        <p>Upload an image to view insights.</p>
+                    </div>
+                    <div class="result-footer">
+                        <h4>Preparation tips</h4>
+                        <ul>
+                            <li>Use natural lighting to avoid color distortion.</li>
+                            <li>Keep the camera steady & take close up shots of the affected area.</li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="insights container">
+            <div class="insight-card">
+                <h3>Clinical partnership ready</h3>
+                <p>Share your reports directly with your veterinary clinic to shorten consultation time and improve treatment plans.</p>
+            </div>
+            <div class="insight-card">
+                <h3>Encrypted & private</h3>
+                <p>Every photo is processed over encrypted channels and automatically purged after analysis completes.</p>
+            </div>
+            <div class="insight-card">
+                <h3>Actionable insights</h3>
+                <p>Receive condition summaries, risk indicators, and wellness reminders tailored to your pet’s needs.</p>
+            </div>
+        </section>
+
+        <section id="faq" class="faq container">
+            <h2>Frequently asked questions</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h3>Is this a replacement for a vet visit?</h3>
+                    <p>No. This tool gives you early guidance but should always be paired with professional veterinary care.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Which pets are supported?</h3>
+                    <p>We currently support dogs and cats, with more species in development.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Can I review past analyses?</h3>
+                    <p>Download results immediately after each scan. Secure histories are coming soon in the next release.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div>
+                <p class="footer-brand">Pet Skin Disease Detection System</p>
+                <p class="footer-note">Empowering pet parents with AI-driven insights while keeping veterinarians in the loop.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#features">Features</a>
+                <a href="#process">How it works</a>
+                <a href="#analysis">Run detection</a>
+                <a href="#faq">FAQ</a>
+            </div>
+            <div class="footer-meta">
+                <p>&copy; 2025 Pet Wellness Labs. All rights reserved.</p>
+                <p class="footer-disclaimer">This experience is informational only. Always consult a licensed veterinarian for diagnosis.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

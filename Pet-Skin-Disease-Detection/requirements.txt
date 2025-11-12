@@ -1,0 +1,22 @@
+# Web Framework
+Flask>=2.3.3
+Werkzeug>=2.3.7
+
+# Deep Learning & ML
+tensorflow>=2.16.0
+# Changed NumPy version constraint to be more compatible
+numpy>=1.26.0
+h5py>=3.10.0
+
+# Image Processing
+opencv-python>=4.8.0
+Pillow>=10.0.0
+
+# Visualization & Metrics
+matplotlib>=3.7.0
+seaborn>=0.12.2
+scikit-learn>=1.3.0
+
+# Dataset Download
+# Removed duplicate and kept single kagglehub entry
+kagglehub>=0.3.0
